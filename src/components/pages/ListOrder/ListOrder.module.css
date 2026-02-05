@@ -1,0 +1,175 @@
+/* ListOrder.module.css */
+
+.order {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #f8fafc 100%);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.button {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Table Styles */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.table th {
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  font-weight: 600;
+  color: white;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid #4c51bf;
+}
+
+.table th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.table th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.table tbody tr:hover {
+  background-color: #f8fafc;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.table td {
+  padding: 1.25rem 1.5rem;
+  color: #475569;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Status Badge Styles */
+.table td:nth-child(5) {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.table td:nth-child(5):contains("PROCESSING") {
+  color: #f59e0b;
+}
+
+.table td:nth-child(5):contains("COMPLETED") {
+  color: #10b981;
+}
+
+.table td:nth-child(5):contains("CANCELLED") {
+  color: #ef4444;
+}
+
+/* Action Column */
+.action {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Price Column */
+.table td:nth-child(4) {
+  font-weight: 600;
+  color: #1e293b;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .order {
+    padding: 1.5rem;
+  }
+
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .button {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .table th,
+  .table td {
+    padding: 1rem;
+  }
+}
+
+/* Empty State */
+.table tbody:empty::after {
+  content: "No orders found";
+  display: block;
+  text-align: center;
+  padding: 3rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Zebra Striping on Hover */
+.table tbody tr:nth-child(even):hover {
+  background-color: #f0f9ff;
+}
+
+/* Focus states for accessibility */
+.table th:focus,
+.table td:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: -1px;
+}
