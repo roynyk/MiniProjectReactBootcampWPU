@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { getOrders, updateOrder } from "../../../services/orders.service";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Button from "../../ui/Button";
 import styles from "./ListOrder.module.css";
 import type { IOrder } from "../../../types/order";
+import { removeLocalStorage } from "../../../utils/storage";
 
 const ListOrder = () => {
   const [orders, setOrders] = useState([]);
@@ -25,6 +26,14 @@ const ListOrder = () => {
       setRefetchOrder(true);
     });
   };
+
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    removeLocalStorage("auth");
+    return navigate("/login");
+  };
+
   return (
     <main className={styles.order}>
       <section className={styles.header}>
@@ -33,7 +42,9 @@ const ListOrder = () => {
           <Link to="/create">
             <Button>Create</Button>
           </Link>
-          <Button color="secondary">LogOut</Button>
+          <Button color="secondary" onClick={handleLogout}>
+            LogOut
+          </Button>
         </div>
       </section>
       <section>

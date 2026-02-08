@@ -9,10 +9,11 @@ interface IMenu {
 }
 
 interface ICart {
-  menuId: string;
+  menuId?: string;
   quantity: number;
   notes?: string;
   menuItem?: IMenu;
+  name?: string;
 }
 
 interface IOrder {
@@ -24,4 +25,4 @@ interface IOrder {
   status: "PENDING" | "PROCESSING" | "COMPLETE";
 }
 
-export type { IOrder, ICart };
+export type { IOrder, ICart, IMenu };
